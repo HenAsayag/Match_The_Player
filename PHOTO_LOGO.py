@@ -3,6 +3,7 @@ import requests
 from bs4 import BeautifulSoup
 import re
 
+# Hebrew on purpose: these are matched against Hebrew Wikipedia pages.
 TEAM_COLORS = {
     "מכבי חיפה": "GREEN",
     'בית"ר ירושלים': "YELLOW",
@@ -64,7 +65,7 @@ def search_player_years(player_name):
 
     response = requests.get(search_url, headers=headers)
     if response.status_code != 200:
-        print(f"לא ניתן למצוא דף ויקיפדיה עבור {player_name}")
+        print(f"No Wikipedia page found for {player_name}")
         return
 
     soup = BeautifulSoup(response.text, "html.parser")
@@ -92,17 +93,17 @@ def search_player_years(player_name):
                 print(output)
                 return
 
-    print(f"לא נמצא מידע על השנים והקבוצות עבור {player_name}")
+    print(f"No years or clubs found for {player_name}")
 
 def main():
     folder_path = 'C:/Users/Hen Asayag/pythonProject1/HAPOEL1'
     if not os.path.exists(folder_path):
-        print(f"תיקיית {folder_path} לא קיימת.")
+        print(f"Folder {folder_path} does not exist.")
         return
 
     files = os.listdir(folder_path)
     if not files:
-        print(f"אין קבצים בתיקיית {folder_path}.")
+        print(f"No files in folder {folder_path}.")
         return
 
     for file in files:

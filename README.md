@@ -14,8 +14,6 @@ A football matching game built with Python and Pygame: a player card appears, an
 - **Music and sound effects**, with a mute button
 - **Works on desktop and mobile browsers**
 
-The game interface is in Hebrew.
-
 ## Screenshots
 
 | Gameplay | Main menu | Level select |
