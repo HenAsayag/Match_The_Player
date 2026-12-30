@@ -9,7 +9,7 @@ import cv2
 import numpy as np
 
 CX = '127f0e4a5e31c4614'
-API_KEYS = ['REMOVED_KEY', 'REMOVED_KEY', 'REMOVED_KEY']  # רשימת המפתחות שלך
+API_KEYS = ['REMOVED_KEY', 'REMOVED_KEY', 'REMOVED_KEY']  # API keys
 current_key_index = 0
 
 def get_api_key():
@@ -43,7 +43,7 @@ def detect_face(image):
     return len(faces) > 0
 
 
-# עדכון הזמן המתנה
+# Search with an updated timeout
 def search_image_on_google(player_name):
     search_query = f"{player_name} national team"
     search_url = f"https://www.googleapis.com/customsearch/v1?q={search_query}&cx={CX}&key={get_api_key()}&searchType=image"
@@ -77,7 +77,7 @@ def remove_background(image_url):
         return None
 
 
-# רשימת שחקנים לפי קבוצות
+# Players by team
 categories = {
     "Manchester City": [
         "Kevin_De_Bruyne",
@@ -134,12 +134,12 @@ categories = {
     ]
 }
 
-# יצירת תיקיית פלט
+# Create the output folder
 output_dir = "PREMIERLEAGUEPLAYERS"
 if not os.path.exists(output_dir):
     os.makedirs(output_dir)
 
-# עיבוד כל קבוצה
+# Process each team
 for team, players in categories.items():
     team_dir = os.path.join(output_dir, team.replace(" ", "_"))
     if not os.path.exists(team_dir):
@@ -147,7 +147,7 @@ for team, players in categories.items():
 
     players_and_images = []
 
-    # עיבוד כל שחקן בקבוצה
+    # Process each player in the team
     for player_name in players:
         image_url = search_image_on_google(player_name)
         if image_url:

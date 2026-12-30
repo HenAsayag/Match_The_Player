@@ -194,7 +194,7 @@ corners = {
 }
 
 # === NAME MAPPING & COLOR MAP ===
-# (נשאר כמו שהיה אצלך – לא נגעתי בלוגיקה עצמה מלבד סידור)
+# Maps player names to image files
 name_mapping = {
     "אאוג'ן_טריקה.png": 'image_1.png',
     'אבי_בנימין_(כדורגלן).png': 'image_2.png',
@@ -740,8 +740,8 @@ def draw_corners(ball_obj):
 
 
 # === HIGH SCORES (GIST) ===
-HIGH_SCORES_EASY_URL = 'https://api.github.com/gists/...
-HIGH_SCORES_HARD_URL = 'https://api.github.com/gists/...
+HIGH_SCORES_EASY_URL = 'https://api.github.com/gists/...'
+HIGH_SCORES_HARD_URL = 'https://api.github.com/gists/...'
 HIGH_SCORES_IMPOSSIBLE_URL = 'https://api.github.com/gists/...'
 
 GITHUB_T_Example = 'Github_Token_Here'
@@ -1013,7 +1013,7 @@ while running:
                 choosing_mode = False
                 selected_mode = 'mode1'
             elif mode2_button_rect.collidepoint(mouse_x, mouse_y):
-                # כרגע אין לוגיקה למוד 2, אבל השארתי אם תרצה להוסיף
+                # Mode 2 has no logic yet
                 pass
 
         # ===== DIFFICULTY SELECTION =====
@@ -1168,7 +1168,7 @@ while running:
                             input_text += key
 
     # ===== PER-FRAME LOGIC =====
-    # מוזיקת רקע – תתנגן כשלא במשחק
+    # Background music plays outside of gameplay
     if game_active:
         stop_background_music()
     else:
