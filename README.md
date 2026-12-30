@@ -44,4 +44,4 @@ The web version is built with [Pygbag](https://pypi.org/project/pygbag/).
 | `main.py` | The game |
 | `images/`, `sounds/` | Player images and audio |
 | `player_data.json` | Player data |
-| `WikipediaTest.py`, `PHOTO_LOGO.py` | Data and image collection scripts |
+| `WikipediaTest.py`, `PHOTO_LOGO.py` | Data and image collection scripts (`WikipediaTest.py` needs `GOOGLE_API_KEYS`) |

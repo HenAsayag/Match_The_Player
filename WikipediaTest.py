@@ -9,11 +9,14 @@ import cv2
 import numpy as np
 
 CX = '127f0e4a5e31c4614'
-API_KEYS = ['REMOVED_KEY', 'REMOVED_KEY', 'REMOVED_KEY']  # API keys
+# Comma-separated Google API keys, read from the environment. Never commit real keys.
+API_KEYS = [k.strip() for k in os.environ.get('GOOGLE_API_KEYS', '').split(',') if k.strip()]
 current_key_index = 0
 
 def get_api_key():
     global current_key_index
+    if not API_KEYS:
+        raise RuntimeError('Set the GOOGLE_API_KEYS environment variable first')
     key = API_KEYS[current_key_index]
     current_key_index = (current_key_index + 1) % len(API_KEYS)
     return key
